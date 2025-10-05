@@ -72,14 +72,6 @@ fun UsersFormScreen(navController: NavController){
             },
             onValueChange = {stateEmail = it},
             label = {Text(stringResource(R.string.fields_email))},
-//            supportingText = {
-//                if (emailMessage.isNotEmpty()){
-//                    Text(
-//                        text=emailMessage,
-//                        color=Color.Red
-//                    )
-//                }
-//            }
         )
         Spacer(modifier = Modifier.height(10.dp))
         OutlinedTextField(
@@ -92,14 +84,6 @@ fun UsersFormScreen(navController: NavController){
             },
             onValueChange = {stateRoles = it},
             label = {Text("Roles")},
-//            supportingText = {
-//                if (emailMessage.isNotEmpty()){
-//                    Text(
-//                        text=emailMessage,
-//                        color=Color.Red
-//                    )
-//                }
-//            }
         )
 
         Spacer(modifier = Modifier.height(10.dp))

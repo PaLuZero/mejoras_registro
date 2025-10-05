@@ -106,18 +106,16 @@ fun RegisterScreen(navController: NavController){
             Button(
                 onClick = {
                     if (statePassword == stateConfirmPassword) {
-                        // 🔑 Validar en Firestore antes de crear usuario
                         db.collection("users")
                             .whereEqualTo("email", stateEmail)
                             .get()
                             .addOnSuccessListener { documents ->
                                 if (!documents.isEmpty) {
-                                    // Usuario permitido -> registrar en Auth
                                     auth.createUserWithEmailAndPassword(stateEmail, statePassword)
                                         .addOnCompleteListener(activity) { task ->
                                             if (task.isSuccessful) {
                                                 Toast.makeText(activity, context.getString(R.string.register_screen_success), Toast.LENGTH_SHORT).show()
-                                                navController.popBackStack() // Regresar al login
+                                                navController.popBackStack()
                                             } else {
                                                 Toast.makeText(activity, "Error: ${task.exception?.message}", Toast.LENGTH_SHORT).show()
                                             }

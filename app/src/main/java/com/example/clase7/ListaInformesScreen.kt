@@ -27,7 +27,6 @@ fun ListaInformesScreen(navController: NavController) {
     var informes by remember { mutableStateOf(listOf<Informe>()) }
     var isLoading by remember { mutableStateOf(true) }
 
-    // Cargar los informes de Firestore
     LaunchedEffect(Unit) {
         db.collection("informes")
             .orderBy("fechaCreacion", Query.Direction.DESCENDING)

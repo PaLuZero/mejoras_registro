@@ -65,7 +65,6 @@ fun SuccessScreen(navController: NavController, role: String?) {
                 color = Color(0xFF0066B3)
             )
 
-            // Botón Ir a Usuarios
             Button(
                 onClick = { navController.navigate(context.getString(R.string.screen4)) },
                 modifier = Modifier.padding(10.dp)
@@ -73,7 +72,6 @@ fun SuccessScreen(navController: NavController, role: String?) {
                 Text(stringResource(R.string.login_screen_to_users))
             }
 
-            // 🔹 NUEVO: Botón Ir a Informes si el rol es "Catedratico"
             if (role == "Catedratico") {
                 Spacer(modifier = Modifier.height(10.dp))
                 Button(

@@ -27,18 +27,17 @@ fun InformeScreen(navController: NavController) {
     var curso by remember { mutableStateOf("") }
     var anio by remember { mutableStateOf("") }
     var semestre by remember { mutableStateOf("") }
-    var fecha by remember { mutableStateOf("") }           // <-- fecha visible
-    var comentarios by remember { mutableStateOf("") }     // <-- comentarios
+    var fecha by remember { mutableStateOf("") }
+    var comentarios by remember { mutableStateOf("") }
     var archivoUri by remember { mutableStateOf<Uri?>(null) }
 
-    // Launcher para seleccionar archivo (pdf, imagen, doc, etc.)
     val launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri ->
         archivoUri = uri
     }
 
-    // DatePicker dialog
+
     val calendar = Calendar.getInstance()
     val y = calendar.get(Calendar.YEAR)
     val m = calendar.get(Calendar.MONTH)
@@ -46,7 +45,6 @@ fun InformeScreen(navController: NavController) {
     val datePicker = DatePickerDialog(
         context,
         { _, yy, mm, dd ->
-            // Formato DD/MM/YYYY
             fecha = String.format("%02d/%02d/%04d", dd, mm + 1, yy)
         }, y, m, d
     )
@@ -80,7 +78,6 @@ fun InformeScreen(navController: NavController) {
             modifier = Modifier.fillMaxWidth()
         )
 
-        // Fecha - se muestra en campo no editable y se selecciona con el DatePicker
         OutlinedTextField(
             value = fecha,
             onValueChange = { /* read-only: se usa el datePicker */ },
@@ -95,7 +92,6 @@ fun InformeScreen(navController: NavController) {
             Text(text = if (fecha.isEmpty()) "Seleccionar fecha" else "Cambiar fecha: $fecha")
         }
 
-        // Comentarios (multilínea)
         OutlinedTextField(
             value = comentarios,
             onValueChange = { comentarios = it },
@@ -107,15 +103,13 @@ fun InformeScreen(navController: NavController) {
             maxLines = 6
         )
 
-        // Selección de archivo
         Button(
-            onClick = { launcher.launch("*/*") }, // */* permite cualquier tipo de archivo
+            onClick = { launcher.launch("*/*") },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(text = if (archivoUri == null) "Seleccionar archivo adjunto" else "Archivo seleccionado ✅")
         }
 
-        // Mostrar nombre del archivo seleccionado (si hay)
         archivoUri?.let { uri ->
             val name = getFileNameFromUri(context, uri) ?: "Archivo"
             Text(text = "Adjunto: $name", style = MaterialTheme.typography.bodyMedium)
@@ -125,7 +119,6 @@ fun InformeScreen(navController: NavController) {
 
         Button(
             onClick = {
-                // Validaciones básicas
                 if (curso.isBlank() || anio.isBlank() || semestre.isBlank() || fecha.isBlank()) {
                     Toast.makeText(context, "Completa Curso, Año, Semestre y Fecha", Toast.LENGTH_SHORT).show()
                     return@Button
@@ -137,7 +130,7 @@ fun InformeScreen(navController: NavController) {
                     "semestre" to semestre,
                     "fecha" to fecha,
                     "comentarios" to comentarios,
-                    "archivoUri" to (archivoUri?.toString()),    // guardamos la URI como string (si hay)
+                    "archivoUri" to (archivoUri?.toString()),
                     "archivoName" to (archivoUri?.let { getFileNameFromUri(context, it) }),
                     "fechaCreacion" to Timestamp.now()
                 )
@@ -146,7 +139,6 @@ fun InformeScreen(navController: NavController) {
                     .add(informe)
                     .addOnSuccessListener {
                         Toast.makeText(context, "Informe guardado correctamente", Toast.LENGTH_SHORT).show()
-                        // limpiar campos
                         curso = ""
                         anio = ""
                         semestre = ""
@@ -183,9 +175,6 @@ fun InformeScreen(navController: NavController) {
     }
 }
 
-/**
- * Recupera el nombre del archivo a partir de su Uri (si es posible).
- */
 private fun getFileNameFromUri(context: Context, uri: Uri): String? {
     var result: String? = null
     val cursor: Cursor? = context.contentResolver.query(uri, null, null, null, null)

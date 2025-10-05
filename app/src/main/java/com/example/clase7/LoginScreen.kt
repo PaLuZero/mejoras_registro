@@ -125,7 +125,6 @@ fun LoginScreen(navController: NavController) {
                                             val role = doc.getString("role") ?: "otro"
                                             Log.d("LOGIN", "Usuario logueado: $stateEmail con rol: $role")
 
-                                            // Pasamos el rol a la pantalla de éxito
                                             navController.navigate("success/$role")
                                         } else {
                                             Toast.makeText(context, "Usuario no encontrado en Firestore", Toast.LENGTH_SHORT).show()
